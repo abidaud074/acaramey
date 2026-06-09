@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chef Inventory</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    background:#f8f5f0;
+    padding:40px;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    color:#5c4033;
+    margin-bottom:25px;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-size:15px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#8b6f47;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#6f5637;
+}
+
+table{
+    width:100%;
+    margin-top:25px;
+    border-collapse:collapse;
+}
+
+th{
+    background:#8b6f47;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #eee;
+    text-align:center;
+}
+
+.total{
+    margin-top:20px;
+    text-align:right;
+    font-size:18px;
+    font-weight:bold;
+    color:#5c4033;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>📋 Chef Inventory</h1>
+
+    <div class="form-group">
+        <input type="text" id="namaBahan" placeholder="Nama Bahan">
+    </div>
+
+    <div class="form-group">
+        <input type="number" id="hargaBahan" placeholder="Harga Satuan (Rp)">
+    </div>
+
+    <button onclick="tambahBahan()">Tambah Bahan</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Nama Bahan</th>
+                <th>Harga Satuan</th>
+            </tr>
+        </thead>
+        <tbody id="daftarBahan">
+        </tbody>
+    </table>
+
+    <div class="total">
+        Total Harga: Rp <span id="totalHarga">0</span>
+    </div>
+</div>
+
+<script>
+let nomor = 1;
+let total = 0;
+
+function tambahBahan(){
+
+    const nama = document.getElementById("namaBahan").value;
+    const harga = parseInt(document.getElementById("hargaBahan").value);
+
+    if(nama === "" || isNaN(harga)){
+        alert("Lengkapi data terlebih dahulu!");
+        return;
+    }
+
+    const tabel = document.getElementById("daftarBahan");
+
+    let row = tabel.insertRow();
+
+    row.insertCell(0).innerHTML = nomor++;
+    row.insertCell(1).innerHTML = nama;
+    row.insertCell(2).innerHTML = "Rp " + harga.toLocaleString('id-ID');
+
+    total += harga;
+    document.getElementById("totalHarga").innerHTML =
+    total.toLocaleString('id-ID');
+
+    document.getElementById("namaBahan").value = "";
+    document.getElementById("hargaBahan").value = "";
+}
+</script>
+
+</body>
+</html>
